@@ -57,9 +57,8 @@ U(s,a)=\phi(s,a)^\top\Sigma^{-1}\phi(s,a),
 
 where:
 
-- \(\phi(s,a)\) represents the state-action feature vector.
-- \(\Sigma\) is a regularized Gram matrix constructed from selected feature vectors.
-- \(U(s,a)\) measures uncertainty relative to the current feature representation.
+- $\phi(s,a)$ represents the state-action feature vector.
+- $\Sigma$ is a regularized Gram matrix constructed from selected feature vectors.
 
 The planner sequentially identifies high-uncertainty action combinations and updates the Gram matrix. The resulting uncertainty scores are subsequently used as sampling weights over the candidate initial states.
 
