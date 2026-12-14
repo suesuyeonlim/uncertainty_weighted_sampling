@@ -8,9 +8,7 @@ This project investigates a fundamental question:
 
 **When training data and environment interactions are limited, which observations should receive greater sampling weight so that an agent can learn an effective policy more efficiently?**
 
-Rather than treating all candidate initial states equally, I explore whether emphasizing states associated with higher uncertainty can improve reinforcement learning performance.
-
-The primary research interest is **training efficiency and sample efficiency**, particularly whether strategically selecting informative observations can reduce the number of environment interactions required to learn a high-performing policy.
+Rather than treating all candidate initial states equally, I explore whether emphasizing states associated with higher uncertainty can improve reinforcement learning performance. The primary research interest is **training efficiency and sample efficiency**, particularly whether strategically selecting informative observations can reduce the number of environment interactions required to learn a high-performing policy.
 
 ### Research Inspiration
 
