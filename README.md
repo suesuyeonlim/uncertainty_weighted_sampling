@@ -86,8 +86,7 @@ where \(h(s,a)\) is the reward-supervised feature representation.
 These exploration logits are combined with the Actor's logits to construct the behavior policy:
 
 ```math
-\pi_{\mathrm{behavior}}(a\mid s) =
-\operatorname{softmax}\bigl(z_{\mathrm{actor}}(s)+0.2\,z_{\mathrm{explorer}}(s)\bigr).
+\pi_b(a\mid s) = \mathrm{softmax}\left(z_{\mathrm{actor}}(s) + 0.2 z_{\mathrm{explorer}}(s)\right)
 ```
 
 The behavior policy determines which actions are executed during training. The underlying Actor remains the policy of interest and is evaluated without the Explorer during testing.
@@ -107,7 +106,11 @@ The resulting implementation is not identical to standard on-policy PPO because 
 
 ## 3. Experimental Setup
 
-Each experiment compares a baseline PPO agent with an uncertainty-guided alternative. Within each random seed, both approaches are initialized from the same pretrained Actor and Critic parameters. This allows the experiment to examine the effects of different sampling and exploration strategies while reducing differences in initial model parameters.
+This setup investigates whether prioritizing more informative observations from the same candidate pool can improve policy learning efficiency under a fixed training budget.
+
+- Each experiment begins with 500 warm-up training episodes, during which the initial actor and critic are trained and a pool of 500 candidate initial-state observations is collected.
+- Both the baseline and alternative are initialized from the same pretrained actor and critic and subsequently draw training scenarios from this shared observation pool.
+- The baseline samples initial states uniformly, whereas the alternative assigns sampling weights based on the uncertainty scores computed by the planner.
 
 ### Model Comparison
 
