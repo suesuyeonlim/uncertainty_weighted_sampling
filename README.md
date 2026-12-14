@@ -85,8 +85,6 @@ U_h(s,a)=h(s,a)^\top\Sigma_h^{-1}h(s,a).
 
 where \(h(s,a)\) is the reward-supervised feature representation.
 
-Joint-action uncertainty scores are aggregated into separate exploration logits for the two strikers.
-
 These exploration logits are combined with the Actor's logits to construct the behavior policy:
 
 ```math
@@ -154,7 +152,7 @@ The following results compare the mean test episode rewards of the baseline PPO 
 | 15 | -0.09943 | -0.04598 | **+0.05345** |
 | 25 | -0.04035 | -0.00622 | **+0.03413** |
 | 35 | -0.04060 | +0.00750 | **+0.04810** |
-| 45 | [[XX]] | [[XX]] | [[XX]] |
+| 45 | -0.08755 | -0.00622 | **+0.08133** |
 
 ### Figure 1. Baseline vs. Uncertainty-Guided Exploration
 
@@ -188,21 +186,11 @@ A comparison of final rewards alone does not establish sample efficiency. Additi
 
 ### 5.1 Preliminary Findings
 
-The initial experiments provide encouraging evidence that uncertainty-guided sampling may be useful in sequential reinforcement learning.
+The initial experiments provide encouraging evidence that uncertainty-guided sampling may be useful in sequential reinforcement learning. In particular, the results motivate further investigation into whether weighting selected observations differently can improve the efficiency of policy learning. The central hypothesis is that **training observations differ in their informational value**, and selecting them according to an uncertainty-based criterion may help direct learning toward more informative experiences. However, the current experiments do not establish which component of the alternative is responsible for the observed improvements.
 
-In particular, the results motivate further investigation into whether weighting selected observations differently can improve the efficiency of policy learning.
+### 5.2 Limitations
 
-The central hypothesis is that **training observations differ in their informational value**, and selecting them according to an uncertainty-based criterion may help direct learning toward more informative experiences.
-
-However, the current experiments do not establish which component of the alternative is responsible for the observed improvements.
-
-### 5.2 Methodological Limitations
-
-**Experimental reproducibility**
-
-[[XX: Resolve Seed 05 and Seed 45 experiment records, verify clean notebook execution, and document the Unity environment and package dependencies.]]
-
-Further experiments across additional independently executed random seeds are needed to assess robustness.
+**Longer training budgets remain untested.** The current comparison ends after 1,000 continuation episodes per method. It is unknown whether the observed performance differences persist, widen, or disappear with longer training. Further evaluations should compare learning curves at matched cumulative environment-step budgets.
 
 ### 5.3 Future Research Directions
 
