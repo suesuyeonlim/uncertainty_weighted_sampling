@@ -51,9 +51,9 @@ Both mechanisms aim to improve the informativeness of experiences collected duri
 
 During the initial training phase, a candidate pool of initial states is collected from the soccer environment. For each state, the planner evaluates possible joint actions using a feature representation consisting of the observed state and one-hot-encoded actions. The environment contains two striker agents, each with six available actions, resulting in 36 joint action combinations. Following the uncertainty criterion used in the Sampler-Planner framework, a state-action pair is evaluated using:
 
-\[
-U(s,a)=\phi(s,a)^\top\Sigma^{-1}\phi(s,a)
-\]
+```math
+U(s,a)=\phi(s,a)^\top\Sigma^{-1}\phi(s,a),
+```
 
 where:
 
@@ -80,9 +80,9 @@ Rather than using the predicted reward directly to select actions, the explorati
 
 Uncertainty is estimated in this learned feature space:
 
-\[
-U_h(s,a)=h(s,a)^\top\Sigma_h^{-1}h(s,a)
-\]
+```math
+U_h(s,a)=h(s,a)^\top\Sigma_h^{-1}h(s,a).
+```
 
 where \(h(s,a)\) is the reward-supervised feature representation.
 
@@ -90,15 +90,10 @@ Joint-action uncertainty scores are aggregated into separate exploration logits 
 
 These exploration logits are combined with the Actor's logits to construct the behavior policy:
 
-\[
-\pi_{\text{behavior}}(a|s)
-=
-\operatorname{softmax}
-\left(
-z_{\text{actor}}(s)+
-0.2z_{\text{explorer}}(s)
-\right)
-\]
+```math
+\pi_{\mathrm{behavior}}(a\mid s) =
+\operatorname{softmax}\bigl(z_{\mathrm{actor}}(s)+0.2\,z_{\mathrm{explorer}}(s)\bigr).
+```
 
 The behavior policy determines which actions are executed during training. The underlying Actor remains the policy of interest and is evaluated without the Explorer during testing.
 
@@ -226,20 +221,6 @@ The broader objective is to understand how informative data collection strategie
 
 ## 6. References
 
-**Primary Research Inspiration**
-
-He-Yueya, J., Lee, J., Jörke, M., & Brunskill, E. (2025).
-
-*Cost-Aware Near-Optimal Policy Learning.*
-
-Proceedings of the AAAI Conference on Artificial Intelligence, 39(27), 28088–28096.
-
-[Research Paper](https://doi.org/10.1609/aaai.v39i27.35027)
-
-**Reference Implementation**
-
-[GitHub: joyheyueya/cost-aware-policy-learning](https://github.com/joyheyueya/cost-aware-policy-learning)
-
-The present project is particularly inspired by the paper's Sampler-Planner framework, including its Gram-matrix-based uncertainty criterion and sequential feature-matrix updates.
+- **Primary inspiration:** He-Yueya, J., Lee, J., Jörke, M., & Brunskill, E. (2025). *Cost-Aware Near-Optimal Policy Learning*. Proceedings of the AAAI Conference on Artificial Intelligence, **39**(27), 28088–28096. [Paper](https://doi.org/10.1609/aaai.v39i27.35027).
 
 The method is adapted to initial-state sampling and reward-informed action exploration in a sequential soccer reinforcement learning environment. It does not reproduce the original cost-aware allocation objective, contextual-bandit sampler, or associated theoretical guarantees.
