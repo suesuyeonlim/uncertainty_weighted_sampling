@@ -149,17 +149,11 @@ The following results compare the mean test episode rewards of the baseline PPO 
 
 | Random Seed | Baseline Reward | Alternative Reward | Improvement |
 |---|---:|---:|---:|
-| 05 | [[XX]] | [[XX]] | [[XX]] |
+| 05 | -0.33333 | +0.00457 | **+0.33790** |
 | 15 | -0.09943 | -0.04598 | **+0.05345** |
 | 25 | -0.04035 | -0.00622 | **+0.03413** |
 | 35 | -0.04060 | +0.00750 | **+0.04810** |
 | 45 | -0.08755 | -0.00622 | **+0.08133** |
-
-### Figure 1. Baseline vs. Uncertainty-Guided Exploration
-
-![Baseline vs Alternative Test Rewards](Result/soccer_final_test_reward.png)
-
-*Figure 1. Preliminary mean test episode rewards across Seeds 15, 25, and 35. Each model is evaluated over 100 test episodes. Higher rewards indicate better performance.*
 
 Across the three comparable saved runs, the uncertainty-guided alternative achieves higher mean test rewards than the baseline.
 
