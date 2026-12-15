@@ -157,29 +157,13 @@ The following results compare the mean test episode rewards of the baseline PPO 
 
 ### Figure 1. Baseline vs. Uncertainty-Guided Exploration
 
-![Baseline vs Alternative Test Rewards](results/figures/test_rewards.png)
+![Baseline vs Alternative Test Rewards](Result/soccer_final_test_reward.png)
 
 *Figure 1. Preliminary mean test episode rewards across Seeds 15, 25, and 35. Each model is evaluated over 100 test episodes. Higher rewards indicate better performance.*
 
 Across the three comparable saved runs, the uncertainty-guided alternative achieves higher mean test rewards than the baseline.
 
 The observed improvements range from approximately +0.034 to +0.053. These results suggest that uncertainty-guided sampling and exploration may influence policy learning positively. However, the current results should be interpreted as **preliminary observations rather than statistically established improvements**.
-
-### 4.2 Training Efficiency
-
-The primary objective of this project extends beyond final test performance. I am particularly interested in whether informative sampling strategies can improve the learning trajectory under limited interaction budgets.
-
-Specifically, the next evaluation will examine:
-
-- Policy performance as a function of accumulated environment interactions.
-- The number of interactions needed to reach a specified performance threshold.
-- Whether uncertainty-weighted sampling improves learning efficiency consistently across random seeds.
-
-**Figure 2. Learning Curves**
-
-[[XX: Insert baseline vs. alternative learning curves using environment steps on the horizontal axis.]]
-
-A comparison of final rewards alone does not establish sample efficiency. Additional evaluation is required to determine whether the proposed approach achieves comparable performance with fewer environment interactions.
 
 ---
 
