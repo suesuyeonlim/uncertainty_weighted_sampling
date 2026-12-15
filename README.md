@@ -188,5 +188,3 @@ The broader objective is to understand how informative data collection strategie
 ## 6. References
 
 - **Primary inspiration:** He-Yueya, J., Lee, J., Jörke, M., & Brunskill, E. (2025). *Cost-Aware Near-Optimal Policy Learning*. Proceedings of the AAAI Conference on Artificial Intelligence, **39**(27), 28088–28096. [Paper](https://doi.org/10.1609/aaai.v39i27.35027).
-
-The method is adapted to initial-state sampling and reward-informed action exploration in a sequential soccer reinforcement learning environment. It does not reproduce the original cost-aware allocation objective, contextual-bandit sampler, or associated theoretical guarantees.
