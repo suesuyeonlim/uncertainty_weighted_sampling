@@ -112,6 +112,12 @@ This setup investigates whether prioritizing more informative observations from 
 - Both the baseline and alternative are initialized from the same pretrained actor and critic and subsequently draw training scenarios from this shared observation pool.
 - The baseline samples initial states uniformly, whereas the alternative assigns sampling weights based on the uncertainty scores computed by the planner.
 
+### Environment
+
+The experiments use a simplified Unity ML-Agents soccer environment in which two striker agents aim to score into the same goal. Both goalkeepers are kept stationary throughout the episodes to reduce environmental complexity and variability introduced by goalkeeper behavior.
+
+This controlled setting allows the experiments to focus on how uncertainty-weighted initial-state sampling and action exploration affect policy learning.
+
 ### Model Comparison
 
 | Component | Baseline | Alternative |
